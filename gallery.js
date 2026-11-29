@@ -205,8 +205,14 @@ export function buildGallery(items) {
   }
 
   const originalRatios = [1800 / 1200, 759 / 753, 621 / 883, 1070 / 725, 1470 / 537];
-  function getPhoto(index) {
-    const path = `assets/coffee-item-${index + 1}.webp`;
+  const wallArt = [
+    { path: 'assets/gallery-new-1.webp', ratio: 1024 / 683, title: 'تحميص البن التقليدي' },
+    { path: 'assets/gallery-new-2.webp', ratio: 1280 / 853, title: 'مراسم القهوة' },
+    { path: 'assets/gallery-new-3.webp', ratio: 2560 / 1920, title: 'تحميص الحبوب في المقلاة' },
+    { path: 'assets/gallery-new-4.webp', ratio: 1920 / 1239, title: 'الجَبَنة وصينية القهوة' },
+    { path: 'assets/gallery-new-5.webp', ratio: 3060 / 4080, title: 'فنجان القهوة السودانية' },
+  ];
+  function getPhoto(path) {
     if (!textures.has(path)) {
       const texture = loader.load(path);
       texture.colorSpace = THREE.SRGBColorSpace;
@@ -215,8 +221,9 @@ export function buildGallery(items) {
     }
     return textures.get(path);
   }
-  function artwork(index, x, z, yaw, maxW = 3.2, maxH = 2.4, decorative = false) {
-    const ratio = originalRatios[index];
+  function artwork(index, x, z, yaw, maxW = 3.2, maxH = 2.4, decorative = false, art = null) {
+    const ratio = art?.ratio || originalRatios[index];
+    const photoPath = art?.path || `assets/coffee-item-${index + 1}.webp`;
     const h = Math.min(maxH, maxW / ratio);
     const w = h * ratio;
     const group = wallGroup(x, z, yaw);
@@ -224,8 +231,8 @@ export function buildGallery(items) {
     box(group, w + 0.3, h + 0.3, 0.13, materials.wood, 0, y, 0);
     box(group, w + 0.22, h + 0.22, 0.1, materials.gold, 0, y, 0.075);
     box(group, w + 0.1, h + 0.1, 0.045, materials.pale, 0, y, 0.135);
-    mesh(group, new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: getPhoto(index) }), 0, y, 0.161);
-    const plaque = label(items[index].title, decorative ? `${items[index].type} · عرض زخرفي مكرر` : items[index].type, Math.min(3.2, Math.max(w, 2.0)), decorative ? 0.32 : 0.43);
+    mesh(group, new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: getPhoto(photoPath) }), 0, y, 0.161);
+    const plaque = label(art?.title || items[index].title, decorative ? 'لوحة جدارية جديدة' : items[index].type, Math.min(3.2, Math.max(w, 2.0)), decorative ? 0.32 : 0.43);
     plaque.position.set(0, y - h / 2 - 0.41, 0.18); group.add(plaque);
     // Light-shaped trim is emissive geometry, not another point light.
     box(group, w + 0.14, 0.025, 0.08, materials.glow, 0, y + h / 2 + 0.2, 0.14);
@@ -240,14 +247,13 @@ export function buildGallery(items) {
   artwork(3, 8.6, -12.1, -Math.PI / 2, 3.6, 2.5);
   niche(0, -20.59, 0, 6.2);
   artwork(4, 0, -20.43, 0, 5.7, 2.3);
-  // Additional framed art reuses only the five supplied originals, with explicit
-  // repeated-display labels rather than inventing a source or another artifact.
-  artwork(3, -8.6, -1.8, Math.PI / 2, 2.15, 1.48, true);
-  artwork(0, -8.6, -9.5, Math.PI / 2, 2.0, 1.4, true);
-  artwork(1, -5.75, -20.59, 0, 2.0, 1.9, true);
-  artwork(2, 5.75, -20.59, 0, 1.8, 2.15, true);
-  artwork(0, -6.1, 6.63, Math.PI, 2.5, 1.7, true);
-  artwork(3, 6.1, 6.63, Math.PI, 2.5, 1.7, true);
+  // Six former repeat displays are replaced by five unique wall paintings;
+  // one redundant frame is intentionally removed to keep every wall image unique.
+  artwork(5, -8.6, -1.8, Math.PI / 2, 2.15, 1.48, true, wallArt[0]);
+  artwork(6, -8.6, -9.5, Math.PI / 2, 2.0, 1.4, true, wallArt[1]);
+  artwork(7, -5.75, -20.59, 0, 2.0, 1.9, true, wallArt[2]);
+  artwork(8, 5.75, -20.59, 0, 1.8, 2.15, true, wallArt[3]);
+  artwork(5, -6.1, 6.63, Math.PI, 2.5, 1.7, true, wallArt[4]);
   // Architectural bays for the educational models at the right-hand perimeter.
   niche(8.6, 2, -Math.PI / 2, 3.3);
   niche(8.6, -5.5, -Math.PI / 2, 3.5);

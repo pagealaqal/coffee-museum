@@ -6,3 +6,10 @@
 4. القهوة والتمر: صورة مولدة بالذكاء الاصطناعي لأغراض العرض.
 5. جناح ذاكرة الضيافة: صورة مولدة بالذكاء الاصطناعي لأغراض العرض.
 تظهر داخل الملف اختلافات بين بعض أسماء المراجع في سجل الإنتاج وبطاقات العرض؛ يرجى مراجعة المصدر الأصلي ورابطه قبل التسليم الأكاديمي.
+
+لوحات الجدار الجديدة، وكلها مختلفة عن الصور الأصلية، مأخوذة من Wikimedia Commons ومحوّلة إلى WebP محليًا دون قص:
+6. gallery-new-1.webp: Traditional Ethiopian Coffee Roasting؛ تصوير Charles Haynes؛ CC BY-SA 2.0؛ https://commons.wikimedia.org/wiki/File:Traditional_Ethiopian_Coffee_Roasting.jpg
+7. gallery-new-2.webp: Coffee ceremony of Ethiopia and Eritrea 3؛ تصوير ProtoplasmaKid؛ CC BY-SA 4.0؛ https://commons.wikimedia.org/wiki/File:Coffee_ceremony_of_Ethiopia_and_Eritrea_3.jpg
+8. gallery-new-3.webp: Wok down angle؛ تصوير Dan Bollinger؛ CC BY-SA 3.0؛ https://commons.wikimedia.org/wiki/File:Wok_down_angle.jpg
+9. gallery-new-4.webp: Jabana, Wadi Halfa؛ تصوير Bertramz؛ CC BY-SA 3.0؛ https://commons.wikimedia.org/wiki/File:Jabana,Wadi_Halfa.jpg
+10. gallery-new-5.webp: Cup of Sudanese Coffee؛ تصوير Ismorx؛ CC BY-SA 4.0؛ https://commons.wikimedia.org/wiki/File:Cup_of_Sudanese_Coffee.jpg

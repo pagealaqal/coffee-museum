@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import { items } from './exhibits.js?v=360-2';
-import { buildGallery } from './gallery.js?v=360-2';
+import { items } from './exhibits.js?v=360-3';
+import { buildGallery } from './gallery.js?v=360-3';
 
 const $ = id => document.getElementById(id);
 const { scene, camera, renderer, interactables, stops, bounds, obstacles = [], animatedObjects = [] } = buildGallery(items);
