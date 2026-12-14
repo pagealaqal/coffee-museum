@@ -16,7 +16,7 @@ const timer = setTimeout(async () => {
   fallback.append(heading, note, retry);
   document.body.append(fallback);
   try {
-    const { items } = await import('./exhibits.js?v=360-2');
+    const { items } = await import('./exhibits.js?v=360-4');
     for (const item of items) {
       const article = document.createElement('article');
       article.style.cssText = 'max-width:800px;margin:20px auto;padding:18px;border:1px solid #c4a16b;background:#fffaf0';

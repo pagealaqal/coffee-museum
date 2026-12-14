@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import { items } from './exhibits.js?v=360-3';
+import { items } from './exhibits.js?v=360-4';
 import { buildGallery } from './gallery.js?v=360-3';
 
 const $ = id => document.getElementById(id);
