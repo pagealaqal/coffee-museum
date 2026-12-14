@@ -76,7 +76,8 @@ function openItem(item) {
   $('modalTag').textContent = `${item.type} · ${item.context}`;
   $('modalDesc').textContent = item.desc;
   $('modalFacts').replaceChildren();
-  for (const [label, field] of [['المصدر', 'source'], ['الحقوق', 'rights'], ['التصميم والمعالجة', 'human'], ['حدود التوثيق', 'note']]) {
+  for (const [label, field] of [['لماذا اخترناه؟ وما المعنى الذي يحمله؟', 'desc'], ['الأداة المستخدمة وتاريخ الاستخدام', 'toolDate'], ['مدى مساهمة الأداة', 'aiContribution'], ['الأمر النصي (Prompt) النهائي', 'prompt'], ['التدخل البشري: ماذا عدّلنا أو أضفنا؟', 'human'], ['المصدر المرجعي', 'source'], ['الحقوق والإذن', 'rights'], ['ما رصدناه من تحيز أو إغفال، وكيف صحّحناه؟', 'note']]) {
+    if (!item[field]) continue;
     const row = document.createElement('div'), bold = document.createElement('b');
     bold.textContent = `${label}: `;
     row.append(bold, document.createTextNode(item[field] ?? ''));
